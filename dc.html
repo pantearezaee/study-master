@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed Computing | Study Master</title>
+<style>
+@font-face{font-family:Vazir;src:url(vazir.ttf);font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f1;color:#122c2a;font:16px/1.95 Vazir,Tahoma,sans-serif}
+main,nav{width:min(1020px,calc(100% - 32px));margin:auto}nav{display:flex;justify-content:space-between;gap:12px;padding:14px 0}
+a{color:#205d54}header{background:#122c2a;color:#fff;padding:clamp(20px,5vw,46px);border-radius:24px}
+h1{font-size:clamp(1.7rem,5vw,3rem);margin:0;line-height:1.3;text-align:right}h2,h3,p{margin:0 0 .65rem}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;margin-block:22px}
+aside ol{padding:0 20px 0 0;margin-top:8px}aside a{display:block;padding:3px 4px}aside progress{width:100%;accent-color:#287c6c}
+aside div{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+article,.notice{background:#fff;border:1px solid #cbd9d5;border-radius:16px;padding:clamp(15px,3vw,26px);margin-bottom:14px;scroll-margin-top:12px}
+h3{font-size:1rem;margin-top:14px}bdi,code{direction:ltr;unicode-bidi:isolate}code{background:#e8f3ee;padding:2px 6px;border-radius:5px}
+details{border-top:1px solid #e0e9e3;padding:6px 0}summary{cursor:pointer;color:#205d54;font-weight:700}
+label{display:block;margin-top:8px}button{font:inherit;cursor:pointer;background:#183c36;color:#fff;border:0;border-radius:8px;padding:4px 12px;margin:6px 0 0}
+fieldset{border:1px solid #cbd9d5;border-radius:10px;margin:12px 0 0;padding:8px 12px}output{display:block;color:#205d54}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #ac591b;outline-offset:3px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}aside div{position:static;max-height:none}aside ol{columns:2}nav{flex-wrap:wrap}}
+</style>
+<nav aria-label="ناوبری"><a href="./">بازگشت به Study Master</a><a href="https://2026.aulaweb.unige.it/course/view.php?id=1034">صفحهٔ رسمی درس در AulaWeb</a></nav>
+<main>
+<header><h1 dir="ltr">Distributed Computing</h1><p>از خرابی یک سرور تا پردازش داده روی یک خوشه. هر درس یک مثال حل‌شده، یک تمرین با راهنما و یک سؤال برای سنجش فهم دارد.</p></header>
+<div class="layout"><aside><div><h2>فهرست درس‌ها</h2><label for="progress">پیشرفت در این مرورگر</label><progress id="progress" value="0" max="13"></progress><p id="count" aria-live="polite"></p><ol id="toc"></ol></div></aside>
+<section id="lessons" aria-label="درس‌ها">
+<p class="notice">این راهنمای فارسی بر اساس ۱۳ فایل در دسترس نوشته شده است. جزوهٔ فصل ۱۲ در منابع در دسترس نبود. شمارهٔ درس‌ها مطابق فایل‌های مرجع است.</p>
+<noscript>برای نمایش درس‌ها و ثبت پیشرفت، جاوااسکریپت مرورگر را فعال کن.</noscript>
+</section></div></main>
+<script>
+const lessons = [
+["01","مبانی سیستم‌های توزیع‌شده","A01 · Introduction",
+"سیستم توزیع‌شده چند کامپیوتر مستقل دارد که با پیام با هم کار می‌کنند. هر کامپیوتر حافظه و ساعت خودش را دارد. ممکن است یک گره خراب شود و بقیه همچنان پاسخ بدهند. بنابراین باید برای خرابی جزئی و تأخیر شبکه طراحی کنیم.",
+"درخواست ثبت سفارش به سرور می‌رسد و سفارش ذخیره می‌شود، اما پاسخ در راه گم می‌شود. از دید مشتری همان timeout می‌توانست نتیجهٔ نرسیدن درخواست باشد. شناسهٔ یکتای عملیات به سرور اجازه می‌دهد هنگام تلاش مجدد همان سفارش را پیدا کند و نتیجهٔ قبلی را برگرداند.",
+"مشتری بعد از timeout سفارش را دوباره می‌فرستد. کدام طراحی احتمال ثبت دوباره را کاهش می‌دهد؟","فکر کن سرور چطور دو درخواست را متعلق به یک عملیات تشخیص می‌دهد.","شناسهٔ عملیات را همراه نتیجهٔ ثبت در همان تراکنش نگه دار. تلاش مجدد با همان شناسه، نتیجهٔ ذخیره‌شده را می‌گیرد.",
+"شناسهٔ ثابت برای همان عملیات","شناسهٔ تازه در هر تلاش","صبر ثابت پیش از ارسال مجدد"],
+["02","تراکنش‌ها، ACID و CAP","A02 · Transactions, ACID and CAP",
+"Atomicity یعنی همهٔ نوشته‌های یک تراکنش با هم اعمال شوند. Consistency در ACID مربوط به قواعد داده است. Isolation رفتار اجرای هم‌زمان را محدود می‌کند و Durability حفظ commit را پس از خرابی می‌خواهد. Consistency در CAP معمولاً به دید خطی‌پذیر از داده اشاره می‌کند.",
+"موجودی دو حساب ۱۰۰ و ۴۰ است. انتقال ۲۰ دو اثر دارد: حساب اول ۸۰ و حساب دوم ۶۰. اگر خرابی بین دو اثر اتفاق بیفتد، بازیابی باید هر دو اثر را اعمال کند یا هر دو را کنار بگذارد. حالا اگر دو کپی از بانک ارتباطشان را از دست بدهند، پاسخ‌دادن مستقل هر دو به عملیات متعارض می‌تواند دید خطی‌پذیر را بشکند.",
+"در یک پارتیشن شبکه، سامانه برای حفظ خواندن خطی‌پذیر درخواست سمت اقلیت را رد می‌کند. چه چیزی قربانی می‌شود؟","آیا هر گرهٔ سالم می‌تواند با موفقیت پاسخ بدهد؟","Availability به معنای CAP قربانی می‌شود. رد درخواست می‌تواند تصمیمی برای حفظ سازگاری باشد.",
+"Availability","Durability","Atomicity"],
+["03","اجماع و تکثیر لاگ","A03 · Consensus",
+"در Basic Paxos گره‌ها روی یک مقدار برای یک جایگاه لاگ توافق می‌کنند. proposer در مرحلهٔ prepare از اکثریت قول می‌گیرد و اگر مقداری قبلاً پذیرفته شده باشد، مقدارِ پیشنهاد پذیرفته‌شده با بالاترین شماره را به جلو می‌برد. Multi-Paxos چند جایگاه لاگ را پوشش می‌دهد.",
+"در پنج replica، سه رأی برای quorum لازم است. دو مجموعهٔ سه‌عضوی حداقل یک عضو مشترک دارند. همین اشتراک همراه قواعد شمارهٔ پیشنهاد و حفظ مقدار پذیرفته‌شده اجازه می‌دهد proposer بعدی یک مقدار پیشین را کشف کند.",
+"پس از قطع شبکه به دو گروه ۲ و ۳ عضوی، کدام گروه ظرفیت تشکیل اکثریت دارد؟","اکثریت نسبت به تعداد کل replicaها محاسبه می‌شود.","فقط گروه سه‌عضوی می‌تواند quorum بسازد. پیشرفت واقعی به برقرار بودن سایر شرایط پروتکل وابسته است.",
+"گروه سه‌عضوی","هر دو گروه","گروه دو‌عضوی"],
+["04","هماهنگی با ZooKeeper","A04 · Apache ZooKeeper",
+"ZooKeeper داده‌های هماهنگی را در درخت znode نگه می‌دارد. گرهٔ ephemeral با پایان session حذف می‌شود. گرهٔ sequential پسوند ترتیبی می‌گیرد. Watch یک اعلان تغییر است و پس از اعلان بهتر است وضعیت را دوباره بخوانی و watch را طبق نیاز دوباره ثبت کنی.",
+"سه worker قفل را با گره‌های ترتیبی ۱۰، ۱۱ و ۱۲ درخواست می‌کنند. ۱۰ مالک است. ۱۱ فقط ۱۰ را تماشا می‌کند و ۱۲ فقط ۱۱ را. با حذف ۱۰، تنها منتظر مستقیماً بعدی نیاز به بیدارشدن دارد.",
+"در این الگو worker شمارهٔ ۱۲ باید کدام گره را تماشا کند؟","هدف این است که حذف مالک همهٔ منتظرها را بیدار نکند.","گره ۱۱، یعنی نزدیک‌ترین درخواست قبلی. پس از اعلان، worker دوباره ترتیب موجود را بررسی می‌کند.",
+"گره ۱۱","گره ۱۰","گره ۱۲"],
+["05","Google Cloud Spanner و TrueTime","A05 · Google Cloud Spanner",
+"Spanner داده را shard می‌کند و replicaهای یک گروه می‌توانند با Paxos روی نوشته‌های آن گروه توافق کنند. TrueTime یک بازهٔ معتبر برای زمان فعلی می‌دهد. برای external consistency، تراکنشی که قبل از شروع تراکنش دیگری تمام می‌شود باید timestamp کوچک‌تری داشته باشد.",
+"فرض کن TrueTime بازهٔ [۹۶، ۱۰۴] داده و timestamp ثبت ۱۰۴ است. در مدل ساده، سرور زمانی commit را به مشتری اعلام می‌کند که کران پایین بازه از ۱۰۴ رد شده باشد. بازهٔ [۱۰۴، ۱۱۲] هنوز کافی نیست. بازهٔ [۱۰۵، ۱۱۳] کافی است.",
+"برای snapshot در زمان ۱۲، از بین نسخه‌های زمان ۸، ۱۱ و ۱۵ کدام خوانده می‌شود؟","جدیدترین نسخهٔ مجاز باید در زمان snapshot یا قبل از آن ثبت شده باشد.","نسخهٔ زمان ۱۱. نسخهٔ زمان ۱۵ خارج از snapshot است.",
+"۱۱","۱۵","۸"],
+["06","Erasure Coding و بازیابی داده","A06 · Erasure Coding",
+"داده را به K قطعهٔ اصلی تقسیم می‌کنیم و N قطعهٔ کدشده می‌سازیم. در کدی مثل Reed–Solomon، هر K قطعهٔ سالم و متمایز برای بازیابی کافی است. برای دادهٔ D، اندازهٔ هر قطعه D/K و فضای کل ND/K است.",
+"برای D=۸۰ و K=۴، هر قطعه ۲۰ واحد است. اگر N=۶ باشد، ۱۲۰ واحد ذخیره می‌کنیم و از دست رفتن دو قطعه قابل تحمل است. از دید چندجمله‌ای نیز K مقدار در K نقطهٔ متفاوت، ضرایب چندجمله‌ایِ درجهٔ حداکثر K−1 را تعیین می‌کند.",
+"با N=۱۰ و K=۸ و از دست رفتن سه قطعه، چه وضعیتی داریم؟","تعداد باقی‌مانده را با حداقل قطعه‌های لازم مقایسه کن.","فقط هفت قطعه مانده است. بازیابی کامل به حداقل هشت قطعه نیاز دارد.",
+"هفت قطعه کافی نیست","هفت قطعه کافی است","برای بازیابی هر ده قطعه لازم‌اند"],
+["07","صف، قانون Little و زمان‌بندی","A07 · Queueing and Scheduling",
+"λ نرخ ورود و μ نرخ خدمت است. در M/M/1 با λ کمتر از μ، بار ρ برابر λ/μ است. L افراد در کل سیستم را می‌شمارد و W زمان حضور از ورود تا خروج را. Lq و Wq فقط انتظار پیش از خدمت را می‌سنجند. قانون Little می‌گوید L=λW و Lq=λWq.",
+"اگر λ=۴ درخواست بر ثانیه و μ=۵ باشد، ρ=۰٫۸ و L=ρ/(۱−ρ)=۴ است. پس W=۴÷۴=۱ ثانیه. خدمت متوسط ۱÷۵=۰٫۲ ثانیه است و Wq=۰٫۸. اگر طول صف سرورهای نمونه‌شده ۷ و ۱ باشد، power of two choices کار را به صف ۱ می‌دهد. SRPT در عوض ترتیب اجرا در یک سرور را با زمان باقی‌ماندهٔ کار تعیین می‌کند.",
+"اگر هر ثانیه ۶ درخواست وارد شوند و میانگین تعدادِ منتظرها ۳ باشد، Wq چقدر است؟","در صورت سؤال، ۳ مربوط به صف است. فرمول Lq را حل کن.","۳ درخواست تقسیم بر ۶ درخواست بر ثانیه برابر ۰٫۵ ثانیه انتظار در صف است.",
+"۰٫۵ ثانیه","۲ ثانیه","۱۸ ثانیه"],
+["08","شبیه‌سازی رخدادگسسته","A08 · Discrete Event Simulations",
+"هر رخداد زمان و نوع دارد. صف اولویت، نزدیک‌ترین رخداد را بیرون می‌آورد و ساعت شبیه‌سازی مستقیم به زمان آن می‌پرد. پردازش رخداد می‌تواند رخدادهای بعدی را زمان‌بندی کند. برای اندازه‌گیری میانگین طول صف، مدت ماندن سیستم در هر وضعیت را لحاظ کن.",
+"در t=۲ کار اول وارد می‌شود و پایان خدمتش t=۵ است. کار دوم در t=۳ می‌رسد و تا t=۵ منتظر می‌ماند. بین t=۲ و ۳ تعداد در صف صفر است و بین t=۳ و ۵ برابر یک. مساحت زیر طول صف ۲ و میانگین در این سه ثانیه ۲÷۳ است.",
+"از t=۰ تا ۲ طول صف ۰ است، از ۲ تا ۵ برابر ۲. میانگین زمانی چقدر است؟","هر مقدار را در طول بازهٔ خودش ضرب کن.","(۰×۲ + ۲×۳) ÷ ۵ = ۱٫۲ درخواست.",
+"۱٫۲","۱","۲"],
+["09","Tor و مسیریابی پیازی","09 · Tor",
+"در یک مدار معمول Tor، گره ورودی، میانی و خروجی نقش جداگانه دارند. هر relay لایهٔ مربوط به خودش را باز می‌کند و مسیر گام بعدی را می‌داند. طراحی، اطلاعات را بین چند گره پخش می‌کند.",
+"برای اتصال به یک وب‌سایت عمومی، ورودی IP فرستنده و خروجی مقصد را می‌بیند. HTTPS در لایهٔ کاربرد، محتوای ارتباط را تا مقصد محافظت می‌کند. گره میانی معمولاً دو همسایهٔ مدار را می‌شناسد.",
+"در چنین مداری، کدام گره مستقیماً از سمت کاربر اتصال ورودی می‌گیرد؟","مسیر کاربر ← ورودی ← میانی ← خروجی را دنبال کن.","گره ورودی، اولین relay است و اتصال کاربر را دریافت می‌کند.",
+"گره ورودی","گره میانی","گره خروجی"],
+["10","جست‌وجو در P2P و Chord","A10 · Search in P2P Systems",
+"Flooding درخواست را در میان همسایه‌ها پخش می‌کند و با TTL دامنهٔ پخش محدود می‌شود. در DHT برای کلید مشخص از ساختار مسیریابی استفاده می‌کنیم. Chord شناسه‌ها را روی حلقه می‌چیند و کلید را به اولین گره در جهت ساعت‌گرد در همان شناسه یا بعد از آن می‌دهد.",
+"در یک حلقهٔ ۱۶تایی با گره‌های ۲، ۵، ۹ و ۱۴، کلید ۷ به ۹ می‌رسد و کلید ۱۵ از انتهای حلقه به ۲ می‌پیچد. Finger table در Chord پرش‌های بزرگ‌تر را ممکن می‌کند و Kademlia نزدیکی شناسه‌ها را با XOR می‌سنجد.",
+"در همین حلقه مسئول کلید ۵ کیست؟","اگر شناسهٔ کلید با شناسهٔ یک گره برابر باشد، جست‌وجو همان‌جا تمام می‌شود.","گره ۵. successor کلید می‌تواند خود گرهٔ دارای همان شناسه باشد.",
+"گره ۵","گره ۹","گره ۲"],
+["10.1","Bloom Filter","A10.1 · Analysis of Bloom Filters",
+"Bloom Filter یک آرایهٔ بیت با m جایگاه و k تابع هش دارد. برای افزودن عنصر، بیت‌های خروجی هش را یک کن. برای پرس‌وجو، وجود یک صفر یعنی عنصر اضافه نشده. اگر همه یک باشند، احتمال برخورد هست.",
+"اگر عنصر A بیت‌های ۱ و ۴ را روشن کند و B بیت‌های ۲ و ۵ را، یک عنصر C با هش‌های ۱ و ۵ «احتمالاً حاضر» گزارش می‌شود. در تقریب رایج با n عنصر، احتمال مثبت کاذب حدود (۱−exp(−kn/m)) به توان k است.",
+"پس از افزودن A و B، برای عنصری با هش ۲ و ۳ چه نتیجه‌ای می‌گیری؟","ببین کدام‌یک از دو بیت صفر باقی مانده.","بیت ۳ صفر است. در Bloom Filter استاندارد بدون حذف، عنصر قطعاً اضافه نشده است.",
+"قطعاً عضو نیست","قطعاً عضو است","احتمالاً عضو است"],
+["11","توزیع فایل با BitTorrent","A11 · BitTorrent",
+"فایل به قطعه‌ها تقسیم می‌شود و peerها می‌توانند هم‌زمان قطعه‌هایی را که دارند به دیگران بدهند و قطعه‌های دیگر را بگیرند. Seed فایل کامل دارد. Tracker یا DHT به پیدا کردن peerها کمک می‌کند. هش قطعه برای بررسی یکپارچگی آن به کار می‌رود.",
+"قطعه‌های فایل A، B و C هستند. پنج peer قطعهٔ A و فقط یک peer قطعهٔ C را دارد. گرفتن C به روش rarest-first یک کپی اضافی از کمیاب‌ترین قطعه ایجاد می‌کند. نرخ انتقال علاوه بر انتخاب قطعه به ظرفیت ارائه‌دهندگان هم وابسته است.",
+"اگر تنها دارندهٔ C خارج شود و هیچ peer دیگری C را کامل نگرفته باشد، چه اتفاقی می‌افتد؟","برای کامل شدن فایل به همهٔ قطعه‌های لازم نیاز داری.","تا C دوباره در swarm در دسترس قرار نگیرد، peerهای دیگر فایل کامل را نمی‌سازند.",
+"تکمیل فایل به بازگشت C وابسته است","Tracker قطعهٔ C را تولید می‌کند","هش قطعه، دادهٔ C را بازسازی می‌کند"],
+["13","MapReduce و الگوهای تجمیع","A13 · MapReduce",
+"Map دادهٔ ورودی را به زوج‌های کلید و مقدار تبدیل می‌کند. Shuffle مقادیر با کلید مشابه را به reducer مربوط می‌رساند. Reduce روی مقادیر هر کلید عمل می‌کند. Combiner اختیاری است و می‌تواند بخشی از داده را قبل از انتقال تجمیع کند.",
+"برای میانگین لیست‌های [۲،۴] و [۱۰]، میانگین محلی ۳ و ۱۰ است. اگر آن‌ها را مستقیم میانگین بگیری، ۶٫۵ به دست می‌آید. به جای آن، زوج‌های (۶،۲) و (۱۰،۱) را جمع کن تا حاصل (۱۶،۳) شود. میانگین نهایی ۱۶÷۳ است. در تحلیل هم‌وقوعی، Pairs برای هر جفت کلید می‌سازد و Stripes شمارنده‌های همسایه‌های یک واژه را یکجا می‌فرستد.",
+"برای WordCount، mapper دو بار (cat,1) منتشر کرده. combiner مجاز است چه چیزی بفرستد؟","خروجی combiner باید برای reducer همان معنی را داشته باشد.","فرستادن (cat,2) درست است. جمع شمارنده‌ها نتیجهٔ reducer را حفظ می‌کند.",
+"(cat,2)","(cat,1) برای هر کلید فقط یک‌بار","(2,cat)"]
+];
+const toc = document.querySelector("#toc");
+const page = document.querySelector("#lessons");
+const progress = document.querySelector("#progress");
+const count = document.querySelector("#count");
+const key = "study-master.dc.completed.v1";
+let completed = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || "[]");
+  if (Array.isArray(saved)) completed = new Set(saved);
+} catch {}
+function updateProgress() {
+  progress.value = lessons.filter(([id]) => completed.has(id)).length;
+  count.textContent = progress.value.toLocaleString("fa-IR") + " از ۱۳ درس";
+}
+for (const [index, lesson] of lessons.entries()) {
+  const [id, title, source, teaching, example, question, hint, answer, ...choices] = lesson;
+  const anchor = "lesson-" + id;
+  toc.insertAdjacentHTML("beforeend", `<li><a href="#${anchor}"><bdi>${id}</bdi> · ${title}</a></li>`);
+  const article = document.createElement("article");
+  article.id = anchor;
+  const order = [0, 1, 2].map(position => (position + index) % 3);
+  const options = order.map(position =>
+    `<label><input type="radio" name="answer" value="${position}" required> <bdi dir="auto">${choices[position]}</bdi></label>`
+  ).join("");
+  article.innerHTML = `<h2><bdi>${id}</bdi> · ${title}</h2><p><small dir="ltr">${source}</small></p><p>${teaching}</p><h3>مثال حل‌شده</h3><p>${example}</p>
+  <form><fieldset><legend>تمرین</legend><p>${question}</p>${options}<button type="submit">بررسی پاسخ</button><output aria-live="polite"></output></fieldset></form>
+  <details><summary>راهنمای حل</summary><p>${hint}</p></details>
+  <details><summary>پاسخ تشریحی</summary><p>${answer}</p></details>
+  <label><input type="checkbox" class="complete"> این درس را خواندم</label>`;
+  const form = article.querySelector("form");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    form.querySelector("output").textContent = new FormData(form).get("answer") === "0"
+      ? "درست است. پاسخ تشریحی را هم بررسی کن."
+      : "این گزینه درست نیست. راهنما را باز کن و دوباره امتحان کن.";
+  });
+  const checkbox = article.querySelector(".complete");
+  checkbox.checked = completed.has(id);
+  checkbox.addEventListener("change", () => {
+    if (checkbox.checked) completed.add(id);
+    else completed.delete(id);
+    try { localStorage.setItem(key, JSON.stringify([...completed])); } catch {}
+    updateProgress();
+  });
+  page.append(article);
+}
+updateProgress();
+const target = document.getElementById(location.hash.slice(1));
+if (target) target.scrollIntoView();
+</script>
+</html>
