@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Distributed Computing | Study Master</title>
+<link rel="alternate" hreflang="en" href="english.html#dc">
 <style>
 @font-face{font-family:Vazir;src:url(vazir.ttf);font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#f3f6f1;color:#122c2a;font:16px/1.95 Vazir,Tahoma,sans-serif}
@@ -21,7 +22,7 @@ fieldset{border:1px solid #cbd9d5;border-radius:10px;margin:12px 0 0;padding:8px
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #ac591b;outline-offset:3px}
 @media(max-width:700px){.layout{grid-template-columns:1fr}aside div{position:static;max-height:none}aside ol{columns:2}nav{flex-wrap:wrap}}
 </style>
-<nav aria-label="ناوبری"><a href="./">بازگشت به Study Master</a><a href="https://2026.aulaweb.unige.it/course/view.php?id=1034">صفحهٔ رسمی درس در AulaWeb</a></nav>
+<nav aria-label="ناوبری"><a href="./">بازگشت به Study Master</a><a href="https://2026.aulaweb.unige.it/course/view.php?id=1034">صفحهٔ رسمی درس در AulaWeb</a><a id="english-switch" href="english.html#dc" lang="en" hreflang="en" dir="ltr">English</a></nav>
 <main>
 <header><h1 dir="ltr">Distributed Computing</h1><p>از خرابی یک سرور تا پردازش داده روی یک خوشه. درس‌های فارسی با مثال‌های مرحله‌به‌مرحله، تمرین محاسباتی و پاسخ تشریحی. مطالعهٔ Raft یک مسیر مستقل دارد.</p></header>
 <div class="layout"><aside><div><h2>فهرست درس‌ها</h2><label for="progress">پیشرفت در این مرورگر</label><progress id="progress" value="0" max="14"></progress><p id="count" aria-live="polite"></p><ol id="toc"></ol></div></aside>
@@ -611,6 +612,13 @@ for (const [index, lesson] of lessons.entries()) {
   page.append(article);
 }
 updateProgress();
+const englishSwitch = document.getElementById("english-switch");
+function syncEnglishSwitch() {
+  const lesson = document.getElementById(location.hash.slice(1));
+  englishSwitch.href = "english.html#" + (lesson?.matches("article") ? lesson.id : "dc");
+}
+window.addEventListener("hashchange", syncEnglishSwitch);
+syncEnglishSwitch();
 const target = document.getElementById(location.hash.slice(1));
 if (target) target.scrollIntoView();
 </script>
