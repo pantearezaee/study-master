@@ -22,20 +22,57 @@ input{width:min(100%,20rem)}button{background:#183c36;color:white;cursor:pointer
 details{margin:.5rem 0}summary{cursor:pointer}progress{width:min(100%,15rem);accent-color:#205d54;vertical-align:middle}
 output{min-height:1em}.practice{border-top:1px solid #d4dfd5;margin-top:1rem;padding-top:1rem}pre{overflow:auto;background:#edf5ee;padding:.8rem;border-radius:8px}textarea{width:100%;font-family:monospace}
 footer{padding:1rem 0 3rem}@media(max-width:600px){.topics{columns:1}}
-</style>
+
+#directory .wrap{width:min(1140px,calc(100% - 36px));margin:auto}
+#directory nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:18px 0;gap:14px}
+#directory a{color:inherit}
+#directory a:focus-visible{outline:3px solid #bd5a16;outline-offset:4px}
+#directory .brand{font-weight:bold;font-family:system-ui,sans-serif}
+#directory header{background:#122c2a;color:#f6faf1;border-radius:26px;padding:clamp(23px,6vw,65px);background-image:radial-gradient(ellipse at 12% 0%,#345247,transparent 58%)}
+#directory header p{max-width:38ch;color:#d5e7db;margin:0}
+#directory h1{font-size:clamp(36px,8vw,82px);margin:0 0 12px;line-height:1.13;width:fit-content;font-family:system-ui,sans-serif}
+#directory h2{font-size:1.3rem;margin:26px 0 10px}
+#directory .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#directory article{min-width:0;border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+#directory article:nth-child(1){--accent:#eadcf8}
+#directory article:nth-child(2){--accent:#d9ece2}
+#directory article:nth-child(3){--accent:#f4e3ba}
+#directory article:nth-child(4){--accent:#dae9f7}
+#directory .topic{display:inline-block;background:var(--accent);border-radius:7px;padding:1px 9px;font:600 .85rem/1.9 system-ui,sans-serif}
+#directory h3{margin:12px 0 5px;font-size:1.3rem}
+#directory article p{margin:0 0 18px;color:var(--muted)}
+#directory .links{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+#directory .primary{background:#183c36;color:white;padding:5px 13px;border-radius:9px;text-decoration:none}
+#directory .source{font-size:.88rem;color:#31514b}
+#directory footer{margin:22px 0;color:var(--muted);font-size:.88rem}
+[hidden]{display:none!important}
+#directory{color:#102828;font:16px/1.85 system-ui,sans-serif;--muted:#415b5a;--line:#cbd9d5}
+#directory .grid{margin:0}
+#directory .grid a{background:initial;border:0;border-radius:initial;font-weight:initial;padding:0;text-decoration:underline}
+#directory .grid a.primary{background:#183c36;border-radius:9px;color:white;padding:5px 13px;text-decoration:none}
+#directory article{margin:0}
+#directory main{width:auto;margin:0}
+#directory footer{padding:0}
+#directory a[lang="fa"]{font-family:Vazirmatn,Tahoma,sans-serif}
+@media(max-width:780px){#directory .grid{grid-template-columns:1fr}}
+@font-face{font-family:Vazirmatn;src:url("./vazir.ttf?v=155c9f6") format("truetype");font-style:normal;font-weight:400;font-display:swap}</style>
 </head>
 <body>
-<nav aria-label="Site navigation"><a href="#top">Study Master</a><a href="./" lang="fa" hreflang="fa" dir="rtl">فارسی</a></nav>
-<main id="top">
-<header><h1>Study Master</h1><p>Study machine learning, signal processing, mathematics, and distributed computing with worked examples and interactive practice.</p></header>
-<nav class="grid" aria-label="Courses">
-
-<a href="#ml">Machine Learning Labs</a>
-<a href="#dsp">Digital Signal Processing</a>
-<a href="#math">Mathematics for Machine Learning</a>
-<a href="#dc">Distributed Computing</a>
-</nav>
-<section class="course" id="ml"><div class="course-head"><h2>Machine Learning Labs</h2><p><label for="progress-ml">Progress</label> <progress id="progress-ml" max="8" value="0"></progress> <span data-count="ml">0 / 8</span> · <a href="../ml-labs/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<div id="directory">
+<div class="wrap">
+<nav aria-label="Site navigation"><span class="brand">Study Master</span><a href="https://github.com/pantearezaee/study-master">Project on GitHub</a><a href="./" lang="fa" hreflang="fa" dir="rtl">فارسی</a></nav>
+<header><h1>Study Master</h1><p>Four bootcamps for machine learning, signal processing, mathematics, and distributed computing. Pick a course to get started.</p></header>
+<main><h2>Bootcamps</h2><div class="grid">
+<article><div><span class="topic">ML Labs · Python</span><h3>Machine Learning Labs</h3><p>Eight labs with worked examples and Python practice. Run tests in your browser.</p></div><div class="links"><a class="primary" href="#ml">Open Machine Learning Labs</a><a class="source" href="https://github.com/pantearezaee/ml-labs">Source code</a></div></article>
+<article><div><span class="topic">DSP · Theory</span><h3>Digital Signal Processing</h3><p>Eleven theory chapters with worked examples and exercises, from Fourier analysis to Kalman filtering and images.</p></div><div class="links"><a class="primary" href="#dsp">Open Digital Signal Processing</a><a class="source" href="https://github.com/pantearezaee/dsp-bootcamp">Source code</a></div></article>
+<article><div><span class="topic">Math Camp</span><h3>Mathematics for Machine Learning</h3><p>Review the math with examples, interactive exercises, and hints. Track your progress in your browser.</p></div><div class="links"><a class="primary" href="#math">Open Mathematics for Machine Learning</a><a class="source" href="https://github.com/pantearezaee/math-camp">Source code</a></div></article>
+<article><div><span class="topic">Distributed Computing</span><h3>Distributed Computing</h3><p>Explore distributed systems, from consensus and Raft to MapReduce, with worked examples and practice.</p></div><div class="links"><a class="primary" href="#dc">Open Distributed Computing</a><a class="source" href="https://github.com/pantearezaee/study-master">Source code</a></div></article>
+</div></main>
+<footer>Independent resources for studying and reviewing together</footer>
+</div></div>
+<nav id="course-navigation" aria-label="Course navigation" hidden><a href="#top">Back to bootcamps</a><a id="course-persian" href="./" lang="fa" hreflang="fa" dir="rtl">فارسی</a></nav>
+<main id="course-view" hidden>
+<section class="course" id="ml" hidden><div class="course-head"><h2>Machine Learning Labs</h2><p><label for="progress-ml">Progress</label> <progress id="progress-ml" max="8" value="0"></progress> <span data-count="ml">0 / 8</span> · <a href="../ml-labs/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
 <li><a href="#ml-0">Data generation and label noise</a></li>
 <li><a href="#ml-1">K-nearest neighbors</a></li>
 <li><a href="#ml-2">Cross-validation</a></li>
@@ -70,7 +107,7 @@ footer{padding:1rem 0 3rem}@media(max-width:600px){.topics{columns:1}}
 <div class="practice" data-python="7"></div>
 <form data-answer="0"><label for="answer-ml-7">What is the Gini impurity of a pure node?</label><input id="answer-ml-7" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Only one class has probability 1.</p></details><details><summary>Answer</summary><p>0</p></details><p><a href="../ml-labs/#7" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
 </section>
-<section class="course" id="dsp"><div class="course-head"><h2>Digital Signal Processing</h2><p><label for="progress-dsp">Progress</label> <progress id="progress-dsp" max="11" value="0"></progress> <span data-count="dsp">0 / 11</span> · <a href="../dsp-bootcamp/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<section class="course" id="dsp" hidden><div class="course-head"><h2>Digital Signal Processing</h2><p><label for="progress-dsp">Progress</label> <progress id="progress-dsp" max="11" value="0"></progress> <span data-count="dsp">0 / 11</span> · <a href="../dsp-bootcamp/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
 <li><a href="#dsp-0">Mathematical foundations</a></li>
 <li><a href="#dsp-1">Fourier series</a></li>
 <li><a href="#dsp-2">Fourier transform</a></li>
@@ -106,7 +143,7 @@ footer{padding:1rem 0 3rem}@media(max-width:600px){.topics{columns:1}}
 <article id="dsp-10" data-course="dsp" data-lesson="10"><h3>Image processing</h3><p>Treat an image as a two-dimensional array. A smoothing kernel averages nearby pixels, whereas a derivative kernel detects changes. At edges of the array, the padding convention affects the result.</p><p class="example"><strong>Worked example</strong> A 2×2 averaging kernel over values 2, 4, 6, 8 returns 5.</p>
 <form data-answer="4"><label for="answer-dsp-10">What is the mean of pixels 1, 3, 5, 7?</label><input id="answer-dsp-10" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Sum the four values and divide by four.</p></details><details><summary>Answer</summary><p>4</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
 </section>
-<section class="course" id="math"><div class="course-head"><h2>Mathematics for Machine Learning</h2><p><label for="progress-math">Progress</label> <progress id="progress-math" max="7" value="0"></progress> <span data-count="math">0 / 7</span> · <a href="../math-camp/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<section class="course" id="math" hidden><div class="course-head"><h2>Mathematics for Machine Learning</h2><p><label for="progress-math">Progress</label> <progress id="progress-math" max="7" value="0"></progress> <span data-count="math">0 / 7</span> · <a href="../math-camp/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
 <li><a href="#math-1">Vector spaces and data geometry</a></li>
 <li><a href="#math-2">Linear maps</a></li>
 <li><a href="#math-3">Computational linear algebra</a></li>
@@ -130,7 +167,7 @@ footer{padding:1rem 0 3rem}@media(max-width:600px){.topics{columns:1}}
 <article id="math-7" data-course="math" data-lesson="7"><h3>Complex numbers and wave notation</h3><p>Write z=x+iy in Cartesian form and z=r exp(iθ) in polar form. Multiplication scales magnitudes and adds angles. Euler&#x27;s identity represents a sinusoid as the real or imaginary part of a rotating phasor.</p><p class="example"><strong>Worked example</strong> For z=3+4i, the magnitude is 5, and z times its conjugate is 25.</p>
 <form data-answer="2"><label for="answer-math-7">What is the squared magnitude of 1+i?</label><input id="answer-math-7" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Add the squares of the real and imaginary parts.</p></details><details><summary>Answer</summary><p>2</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
 </section>
-<section class="course" id="dc"><div class="course-head"><h2>Distributed Computing</h2><p><label for="progress-dc">Progress</label> <progress id="progress-dc" max="14" value="0"></progress> <span data-count="dc">0 / 14</span> · <a href="dc.html" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<section class="course" id="dc" hidden><div class="course-head"><h2>Distributed Computing</h2><p><label for="progress-dc">Progress</label> <progress id="progress-dc" max="14" value="0"></progress> <span data-count="dc">0 / 14</span> · <a href="dc.html" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
 <li><a href="#lesson-01">Distributed systems foundations</a></li>
 <li><a href="#lesson-02">Transactions, ACID, and CAP</a></li>
 <li><a href="#lesson-03">Consensus and replicated logs</a></li>
@@ -181,7 +218,7 @@ footer{padding:1rem 0 3rem}@media(max-width:600px){.topics{columns:1}}
 <article id="lesson-13" data-course="dc" data-lesson="13"><h3>MapReduce</h3><p>Map emits intermediate key–value pairs. Shuffle groups values by key and sends each group to one reducer. A combiner can pre-aggregate locally when the reduction is safe under regrouping.</p><p class="example"><strong>Worked example</strong> Word count maps each token to (word,1). Summing local counts changes the volume transferred while preserving the final count. For a mean, combine (sum,count) pairs instead of averaging averages.</p>
 <form data-answer="3"><label for="answer-lesson-13">How many intermediate pairs does the text “red blue red” emit before combining?</label><input id="answer-lesson-13" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Word count emits one pair per token.</p></details><details><summary>Answer</summary><p>3</p></details><p><a href="dc.html#lesson-13" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
 </section>
-<footer><a href="#top">Back to courses</a> · <a href="https://github.com/pantearezaee/study-master">Study Master on GitHub</a></footer></main>
+</main>
 <script id="python-worker" type="text/plain">
 const runtime = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 self.onmessage = async ({data}) => {
@@ -228,6 +265,32 @@ json.dumps(results)
 </script>
 <script id="python-data" type="application/json">[["flip_labels","labels, mask","for label, change in zip(labels, mask):","return [1-y if flip else y for y, flip in zip(labels, mask)]",[[[[0,1,1],[true,false,true]],[1,1,0]],[[[],[]],[]],[[[1,0],[false,true]],[1,1]]],"Flip selected labels","Pair labels and mask entries using zip. For each true mask entry, return 1 minus the label.","Build a list in the original order."],["predict_knn","points, labels, query, k","order = sorted(range(len(points)), key=lambda i: (points[i] - query) ** 2)","order = sorted(range(len(points)), key=lambda i: (points[i]-query)**2)\nreturn int(2 * sum(labels[i] for i in order[:k]) > k)",[[[[1,2,4,8],[0,0,1,1],3.2,3],0],[[[1,2,4,8],[0,0,1,1],3.2,1],1],[[[0,2,5],[1,1,0],4,3],1]],"Predict with KNN","Rank training indices by squared distance to the one-dimensional query. Vote among the first k labels.","Here k is odd. Return 1 when more than half of the votes are 1."],["split_fold","n, k, fold","size, extra = divmod(n, k)","size, extra = divmod(n, k)\nstart = fold*size + min(fold, extra)\nend = start + size + int(fold < extra)\nreturn [list(range(start)) + list(range(end,n)), list(range(start,end))]",[[[6,3,1],[[0,1,4,5],[2,3]]],[[5,2,0],[[3,4],[0,1,2]]],[[5,2,1],[[0,1,2],[3,4]]]],"Build a cross-validation fold","Use divmod(n,k) for the size and remainder. Distribute one extra index to each of the first folds.","Return two lists, training indices followed by validation indices. Fold numbering starts at zero."],["ridge_weight","x, y, strength","numerator = sum(a*b for a,b in zip(x,y))","numerator = sum(a*b for a,b in zip(x,y))\nreturn numerator / (sum(a*a for a in x) + strength)",[[[[1,2],[2,4],5],1],[[[1,2],[2,4],0],2],[[[0,0],[2,4],2],0]],"Solve one-dimensional ridge regression","For a model without an intercept, divide the sum of x times y by the sum of squared x plus the penalty.","Assume a positive denominator."],["gd_step","x, y, w, lr","from math import exp\np = 1 / (1 + exp(-w * x[0]))","from math import exp\ngrad = sum((1/(1+exp(-w*a))-b)*a for a,b in zip(x,y))/len(x)\nreturn w - lr*grad",[[[[2],[1],0,0.1],0.1],[[[2,2],[1,0],0,0.1],0],[[[1],[0],0,0.2],-0.1]],"Take one logistic gradient step","Compute each probability and average (p−y)x across the rows, then subtract lr times that gradient from w.","There is one weight and no intercept. The input is nonempty."],["rbf_matrix","A, B, gamma","distance = sum((u-v)**2 for u,v in zip(a,b))","from math import exp\nreturn [[exp(-gamma*sum((u-v)**2 for u,v in zip(a,b))) for b in B] for a in A]",[[[[[0]],[[0],[1]],1],[[1,0.36787944117144233]]],[[[[1,1],[0,0]],[[1,0]],2],[[0.1353352832366127],[0.1353352832366127]]],[[[],[[0]],1],[]]],"Build the RBF kernel matrix","For each row of A and each row of B, compute squared Euclidean distance.","Return exp(−gamma × squared distance) for each pair."],["relu_backward","z, upstream","for value, gradient in zip(z, upstream):","return [gradient if value > 0 else 0 for value, gradient in zip(z, upstream)]",[[[[-1,0,2],[5,6,7]],[0,0,7]],[[[2,3],[-1,4]],[-1,4]],[[[],[]],[]]],"Backpropagate through ReLU","Pass the upstream gradient through at positive preactivations. Use zero everywhere else.","Use the convention that the derivative at zero is zero."],["gini_gain","left, right","p = sum(left) / len(left)","def gini(labels):\n    p = sum(labels)/len(labels)\n    return 1-p*p-(1-p)**2\nreturn gini(left+right) - (len(left)*gini(left)+len(right)*gini(right))/(len(left)+len(right))",[[[[0,0],[1,1]],0.5],[[[0,1],[0,1]],0],[[[0],[1,1,1]],0.375]],"Calculate Gini gain","Subtract the weighted average of child impurity from the parent impurity.","Each child is nonempty. Weight its impurity by its fraction of all samples."]]</script>
 <script>
+const directory = document.getElementById("directory");
+const courseView = document.getElementById("course-view");
+const courseNavigation = document.getElementById("course-navigation");
+const coursePersian = document.getElementById("course-persian");
+const sections = [...courseView.querySelectorAll(".course")];
+
+function showRoute() {
+  const target = document.getElementById(location.hash.slice(1));
+  const active = target?.closest(".course");
+  directory.hidden = Boolean(active);
+  courseView.hidden = courseNavigation.hidden = !active;
+  for (const section of sections) section.hidden = section !== active;
+  if (active) {
+    coursePersian.href = target.querySelector('a[hreflang="fa"]')?.getAttribute("href")
+      || active.querySelector('a[hreflang="fa"]').getAttribute("href");
+    document.title = active.querySelector("h2").textContent + " | Study Master";
+    if (target === active) window.scrollTo(0, 0);
+    else target.scrollIntoView();
+  } else {
+    document.title = "Study Master | English";
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("hashchange", showRoute);
+showRoute();
+
 const storageKey = "study-master.en.solved.v1";
 let saved;
 try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
