@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Master | English</title>
+<link rel="alternate" hreflang="fa" href="./">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f1;color:#122c2a;font:16px/1.65 system-ui,sans-serif}
+main,body>nav{width:min(1020px,calc(100% - 32px));margin:auto}a{color:#205d54}
+body>nav{display:flex;justify-content:space-between;padding:1rem 0;gap:1rem;flex-wrap:wrap}
+header{background:#122c2a;color:white;border-radius:22px;padding:clamp(20px,5vw,48px)}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.04;margin:0}h2,h3{line-height:1.22}
+header p{max-width:60ch;margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem;margin:1.25rem 0}
+.grid a{background:#fff;text-decoration:none;border:1px solid #d4dfd5;padding:1rem;border-radius:12px;font-weight:650}
+.course{margin:2.5rem 0}.course-head{border-bottom:1px solid #cbd9ce;padding-bottom:1rem}.topics{columns:2;padding-inline-start:1.5rem}
+article{background:white;border:1px solid #d4dfd5;padding:clamp(16px,4vw,27px);border-radius:16px;margin:1rem 0;scroll-margin-top:1rem}
+article h3{margin-top:0}.example{background:#edf5ee;padding:.8rem 1rem;border-radius:9px}
+form{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.9rem 0}form label,output{width:100%}
+input,button,textarea{font:inherit;border:1px solid #829e91;border-radius:6px;padding:.4rem .65rem}
+input{width:min(100%,20rem)}button{background:#183c36;color:white;cursor:pointer}button:disabled{opacity:.65}
+details{margin:.5rem 0}summary{cursor:pointer}progress{width:min(100%,15rem);accent-color:#205d54;vertical-align:middle}
+output{min-height:1em}.practice{border-top:1px solid #d4dfd5;margin-top:1rem;padding-top:1rem}pre{overflow:auto;background:#edf5ee;padding:.8rem;border-radius:8px}textarea{width:100%;font-family:monospace}
+footer{padding:1rem 0 3rem}@media(max-width:600px){.topics{columns:1}}
+</style>
+</head>
+<body>
+<nav aria-label="Site navigation"><a href="#top">Study Master</a><a href="./" lang="fa" hreflang="fa" dir="rtl">فارسی</a></nav>
+<main id="top">
+<header><h1>Study Master</h1><p>Study machine learning, signal processing, mathematics, and distributed computing with worked examples and interactive practice.</p></header>
+<nav class="grid" aria-label="Courses">
+
+<a href="#ml">Machine Learning Labs</a>
+<a href="#dsp">Digital Signal Processing</a>
+<a href="#math">Mathematics for Machine Learning</a>
+<a href="#dc">Distributed Computing</a>
+</nav>
+<section class="course" id="ml"><div class="course-head"><h2>Machine Learning Labs</h2><p><label for="progress-ml">Progress</label> <progress id="progress-ml" max="8" value="0"></progress> <span data-count="ml">0 / 8</span> · <a href="../ml-labs/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<li><a href="#ml-0">Data generation and label noise</a></li>
+<li><a href="#ml-1">K-nearest neighbors</a></li>
+<li><a href="#ml-2">Cross-validation</a></li>
+<li><a href="#ml-3">Regularized least squares</a></li>
+<li><a href="#ml-4">Logistic regression and gradient descent</a></li>
+<li><a href="#ml-5">Kernels and feature maps</a></li>
+<li><a href="#ml-6">Neural networks and backpropagation</a></li>
+<li><a href="#ml-7">Decision trees and sparsity</a></li>
+</ol></div>
+<article id="ml-0" data-course="ml" data-lesson="0"><h3>Data generation and label noise</h3><p>Represent each sample as one row of X and align it with one label in y. Generate Gaussian clusters using a seeded random number generator. Feature noise moves the points, while label noise changes the class attached to each point.</p><p class="example"><strong>Worked example</strong> With 200 labels independently flipped with probability 0.15, there are 30 flips in expectation. The realized number fluctuates.</p>
+<div class="practice" data-python="0"></div>
+<form data-answer="40"><label for="answer-ml-0">How many flips do you expect at rate 0.20 for 200 labels?</label><input id="answer-ml-0" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Multiply the number of labels by the probability.</p></details><details><summary>Answer</summary><p>40</p></details><p><a href="../ml-labs/#0" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="ml-1" data-course="ml" data-lesson="1"><h3>K-nearest neighbors</h3><p>Compute distances from the query to training points, take the k smallest, and vote. Standardize features using statistics fitted on the training data to stop large-scale features from dominating Euclidean distance.</p><p class="example"><strong>Worked example</strong> Neighbors with labels 0, 1, 1 predict 1 when k=3 and votes are unweighted.</p>
+<div class="practice" data-python="1"></div>
+<form data-answer="1"><label for="answer-ml-1">What class wins among labels 0, 0, 1, 1, 1?</label><input id="answer-ml-1" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Count votes per class.</p></details><details><summary>Answer</summary><p>1</p></details><p><a href="../ml-labs/#1" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="ml-2" data-course="ml" data-lesson="2"><h3>Cross-validation</h3><p>Split training data into folds. Fit preprocessing and the model on the training folds and measure performance on the held-out fold. Select hyperparameters using mean validation performance, then evaluate on a separate test set.</p><p class="example"><strong>Worked example</strong> With five equal folds, each sample is used once for validation and four times for training.</p>
+<div class="practice" data-python="2"></div>
+<form data-answer="20"><label for="answer-ml-2">With 100 rows and five equal folds, how many rows are in each validation fold?</label><input id="answer-ml-2" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Divide by the number of folds.</p></details><details><summary>Answer</summary><p>20</p></details><p><a href="../ml-labs/#2" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="ml-3" data-course="ml" data-lesson="3"><h3>Regularized least squares</h3><p>Least squares minimizes squared residuals. Ridge adds λ‖w‖² to discourage large coefficients. Scale features and decide explicitly whether to penalize the intercept.</p><p class="example"><strong>Worked example</strong> With X=[2], y=[6], and λ=1, minimizing (2w−6)²+w² gives 5w=12 and w=2.4.</p>
+<div class="practice" data-python="3"></div>
+<form data-answer="3"><label for="answer-ml-3">What is w for the same problem with λ=0?</label><input id="answer-ml-3" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Solve 2w=6.</p></details><details><summary>Answer</summary><p>3</p></details><p><a href="../ml-labs/#3" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="ml-4" data-course="ml" data-lesson="4"><h3>Logistic regression and gradient descent</h3><p>A linear score z=Xw becomes a class probability through σ(z)=1/(1+exp(−z)). The gradient of mean binary cross-entropy is Xᵀ(σ(Xw)−y)/N. Update w by subtracting the learning rate times the gradient.</p><p class="example"><strong>Worked example</strong> At z=0 the predicted probability is 0.5. If the true label is 1, this sample contributes −0.5 times its feature vector to the numerator of the gradient.</p>
+<div class="practice" data-python="4"></div>
+<form data-answer="0.5"><label for="answer-ml-4">What is σ(0)?</label><input id="answer-ml-4" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Evaluate exp(0).</p></details><details><summary>Answer</summary><p>0.5</p></details><p><a href="../ml-labs/#4" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="ml-5" data-course="ml" data-lesson="5"><h3>Kernels and feature maps</h3><p>A feature map can turn a nonlinear boundary in the original coordinates into a linear one in a new space. A kernel computes the inner product in that feature space without materializing the mapped vectors.</p><p class="example"><strong>Worked example</strong> For scalar x=2 and z=3, mapping each input to its square yields the inner product 4×9=36, also equal to (xz)².</p>
+<div class="practice" data-python="5"></div>
+<form data-answer="144"><label for="answer-ml-5">For x=3 and z=4, what is (xz)²?</label><input id="answer-ml-5" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Multiply the inputs, then square.</p></details><details><summary>Answer</summary><p>144</p></details><p><a href="../ml-labs/#5" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="ml-6" data-course="ml" data-lesson="6"><h3>Neural networks and backpropagation</h3><p>Save intermediate quantities during the forward pass. Starting from the loss, apply the chain rule backward to obtain each parameter gradient. Hidden nonlinearities let stacked layers represent more than one linear map.</p><p class="example"><strong>Worked example</strong> For h=2w and L=h², dL/dw=(2h)·2=8w.</p>
+<div class="practice" data-python="6"></div>
+<form data-answer="24"><label for="answer-ml-6">What is dL/dw at w=3?</label><input id="answer-ml-6" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Substitute into 8w.</p></details><details><summary>Answer</summary><p>24</p></details><p><a href="../ml-labs/#6" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="ml-7" data-course="ml" data-lesson="7"><h3>Decision trees and sparsity</h3><p>A decision tree partitions data through feature thresholds. Choose splits by impurity reduction and control depth to reduce overfitting. L1 regularization uses a different mechanism: it can drive linear-model coefficients exactly to zero.</p><p class="example"><strong>Worked example</strong> A binary node containing two examples of each class has Gini impurity 1−0.5²−0.5²=0.5.</p>
+<div class="practice" data-python="7"></div>
+<form data-answer="0"><label for="answer-ml-7">What is the Gini impurity of a pure node?</label><input id="answer-ml-7" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Only one class has probability 1.</p></details><details><summary>Answer</summary><p>0</p></details><p><a href="../ml-labs/#7" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+</section>
+<section class="course" id="dsp"><div class="course-head"><h2>Digital Signal Processing</h2><p><label for="progress-dsp">Progress</label> <progress id="progress-dsp" max="11" value="0"></progress> <span data-count="dsp">0 / 11</span> · <a href="../dsp-bootcamp/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<li><a href="#dsp-0">Mathematical foundations</a></li>
+<li><a href="#dsp-1">Fourier series</a></li>
+<li><a href="#dsp-2">Fourier transform</a></li>
+<li><a href="#dsp-3">Sampling and aliasing</a></li>
+<li><a href="#dsp-4">Linear time-invariant systems</a></li>
+<li><a href="#dsp-5">Stochastic signals</a></li>
+<li><a href="#dsp-6">Wiener filtering and equalization</a></li>
+<li><a href="#dsp-7">Kalman filtering</a></li>
+<li><a href="#dsp-8">Haar wavelets</a></li>
+<li><a href="#dsp-9">Frames</a></li>
+<li><a href="#dsp-10">Image processing</a></li>
+</ol></div>
+<article id="dsp-0" data-course="dsp" data-lesson="0"><h3>Mathematical foundations</h3><p>A discrete real signal acts like a vector. Its inner product with another signal sums the pointwise products, and its energy is its inner product with itself. Orthogonality lets us extract one component without interference from another.</p><p class="example"><strong>Worked example</strong> The vectors (2,1) and (1,−2) are orthogonal because 2−2=0.</p>
+<form data-answer="25"><label for="answer-dsp-0">What is the energy of (3,4)?</label><input id="answer-dsp-0" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Square and add the components.</p></details><details><summary>Answer</summary><p>25</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-1" data-course="dsp" data-lesson="1"><h3>Fourier series</h3><p>A periodic waveform can be expanded into sinusoids at integer multiples of the fundamental frequency. In the a₀/2 convention, the constant term equals the mean. Even signals have no sine terms. At a jump, the series converges to the average of the one-sided limits under the usual hypotheses.</p><p class="example"><strong>Worked example</strong> For x(t)=2+3cos(t), a₀=4 and a₁=3. The second harmonic is absent.</p>
+<form data-answer="6"><label for="answer-dsp-1">What is a₀ when the mean is 3?</label><input id="answer-dsp-1" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>The mean is a₀/2.</p></details><details><summary>Answer</summary><p>6</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-2" data-course="dsp" data-lesson="2"><h3>Fourier transform</h3><p>The Fourier transform describes a signal over a continuous frequency axis. Superposition in time becomes superposition in frequency. A time delay adds a phase factor while leaving the magnitude unchanged.</p><p class="example"><strong>Worked example</strong> Delaying x(t) by τ multiplies X(ω) by exp(−iωτ), whose magnitude is 1.</p>
+<form data-answer="1"><label for="answer-dsp-2">What is the magnitude multiplier of a pure delay?</label><input id="answer-dsp-2" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>A complex exponential with purely imaginary exponent lies on the unit circle.</p></details><details><summary>Answer</summary><p>1</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-3" data-course="dsp" data-lesson="3"><h3>Sampling and aliasing</h3><p>Uniform sampling repeats the spectrum at multiples of the sample rate. When these copies overlap, distinct analog frequencies can generate identical samples. Apply an anti-aliasing low-pass filter before sampling.</p><p class="example"><strong>Worked example</strong> A 900 Hz cosine sampled at 1000 Hz has the same samples as a 100 Hz cosine because their frequencies add to the sample rate.</p>
+<form data-answer="250"><label for="answer-dsp-3">At 1000 Hz sampling, what baseband frequency does a 750 Hz cosine alias to?</label><input id="answer-dsp-3" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Find the positive distance to 1000 Hz.</p></details><details><summary>Answer</summary><p>250</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-4" data-course="dsp" data-lesson="4"><h3>Linear time-invariant systems</h3><p>An LTI system is determined by its impulse response h. Decompose the input into delayed impulses, then use linearity and shift invariance to obtain y[n]=Σₖx[k]h[n−k].</p><p class="example"><strong>Worked example</strong> Convolving [1,2] and [1,1] produces [1,3,2], with indices starting at zero.</p>
+<form data-answer="5"><label for="answer-dsp-4">What is the middle sample of [2,3] convolved with [1,1]?</label><input id="answer-dsp-4" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Both input samples overlap at that index.</p></details><details><summary>Answer</summary><p>5</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-5" data-course="dsp" data-lesson="5"><h3>Stochastic signals</h3><p>A wide-sense stationary process has constant mean and autocorrelation that depends only on lag. For zero-mean white noise, autocorrelation at nonzero lags is zero and the power spectral density is flat.</p><p class="example"><strong>Worked example</strong> White noise with variance 4 has autocorrelation 4 at lag zero and 0 at all nonzero lags.</p>
+<form data-answer="0"><label for="answer-dsp-5">What is its autocorrelation at lag 2?</label><input id="answer-dsp-5" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>White samples are uncorrelated at nonzero lags.</p></details><details><summary>Answer</summary><p>0</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-6" data-course="dsp" data-lesson="6"><h3>Wiener filtering and equalization</h3><p>The linear minimum mean-square estimator makes the error orthogonal to the observations. For additive independent noise with y=x+n, the frequency-domain gain is Sₓ/(Sₓ+Sₙ). This suppresses noise-dominated frequencies.</p><p class="example"><strong>Worked example</strong> With signal power 9 and noise power 1 at a frequency, the gain is 0.9.</p>
+<form data-answer="0.75"><label for="answer-dsp-6">What is the Wiener gain when Sₓ=3 and Sₙ=1?</label><input id="answer-dsp-6" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Divide signal power by total observed power.</p></details><details><summary>Answer</summary><p>0.75</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-7" data-course="dsp" data-lesson="7"><h3>Kalman filtering</h3><p>Predict the state and its uncertainty with the dynamics. Then use the innovation, the difference between measured and predicted observation, to correct the prediction. More reliable measurements usually produce larger gains.</p><p class="example"><strong>Worked example</strong> For a scalar identity measurement model, prior variance P=4 and measurement variance R=1 give gain 4/(4+1)=0.8.</p>
+<form data-answer="0.5"><label for="answer-dsp-7">What is the gain when P=R=2?</label><input id="answer-dsp-7" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Compute P/(P+R).</p></details><details><summary>Answer</summary><p>0.5</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-8" data-course="dsp" data-lesson="8"><h3>Haar wavelets</h3><p>A Haar stage replaces neighboring samples by their averages and contrasts. The coarse coefficients summarize the signal, while the detail coefficients record local changes. Use 1/√2 weights for an orthonormal transform.</p><p class="example"><strong>Worked example</strong> For (4,2), the orthonormal coarse coefficient is 6/√2 and the detail is 2/√2.</p>
+<form data-answer="0"><label for="answer-dsp-8">What is the detail coefficient for equal neighbors (3,3)?</label><input id="answer-dsp-8" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Take the difference and divide by √2.</p></details><details><summary>Answer</summary><p>0</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-9" data-course="dsp" data-lesson="9"><h3>Frames</h3><p>A frame can represent a vector by more coefficients than its dimension. Frame bounds control the energy of analysis coefficients, and reconstruction generally uses the dual frame.</p><p class="example"><strong>Worked example</strong> Using the vector 1 twice in one dimension gives coefficients (x,x) and total squared magnitude 2x².</p>
+<form data-answer="18"><label for="answer-dsp-9">For x=3, what is that total squared magnitude?</label><input id="answer-dsp-9" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>There are two coefficients equal to 3.</p></details><details><summary>Answer</summary><p>18</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="dsp-10" data-course="dsp" data-lesson="10"><h3>Image processing</h3><p>Treat an image as a two-dimensional array. A smoothing kernel averages nearby pixels, whereas a derivative kernel detects changes. At edges of the array, the padding convention affects the result.</p><p class="example"><strong>Worked example</strong> A 2×2 averaging kernel over values 2, 4, 6, 8 returns 5.</p>
+<form data-answer="4"><label for="answer-dsp-10">What is the mean of pixels 1, 3, 5, 7?</label><input id="answer-dsp-10" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Sum the four values and divide by four.</p></details><details><summary>Answer</summary><p>4</p></details><p><a href="../dsp-bootcamp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+</section>
+<section class="course" id="math"><div class="course-head"><h2>Mathematics for Machine Learning</h2><p><label for="progress-math">Progress</label> <progress id="progress-math" max="7" value="0"></progress> <span data-count="math">0 / 7</span> · <a href="../math-camp/" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<li><a href="#math-1">Vector spaces and data geometry</a></li>
+<li><a href="#math-2">Linear maps</a></li>
+<li><a href="#math-3">Computational linear algebra</a></li>
+<li><a href="#math-4">Calculus in one variable</a></li>
+<li><a href="#math-5">Multivariable calculus</a></li>
+<li><a href="#math-6">Probability for machine learning</a></li>
+<li><a href="#math-7">Complex numbers and wave notation</a></li>
+</ol></div>
+<article id="math-1" data-course="math" data-lesson="1"><h3>Vector spaces and data geometry</h3><p>A span contains all linear combinations of its generating vectors. A basis is a linearly independent set that spans the space. The dot product gives lengths and angles through ‖x‖²=x·x.</p><p class="example"><strong>Worked example</strong> The vectors (1,1) and (1,−1) form an orthogonal basis of R². Each has squared norm 2.</p>
+<form data-answer="0"><label for="answer-math-1">What is their dot product?</label><input id="answer-math-1" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Multiply corresponding coordinates and add.</p></details><details><summary>Answer</summary><p>0</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="math-2" data-course="math" data-lesson="2"><h3>Linear maps</h3><p>Linearity means preserving sums and scalar multiples. In standard coordinates the columns of a matrix are the images of the basis vectors. The kernel consists of inputs mapped to zero.</p><p class="example"><strong>Worked example</strong> A=diag(2,0) sends (x,y) to (2x,0). Its kernel is the y-axis and its image is the x-axis.</p>
+<form data-answer="1"><label for="answer-math-2">What is the rank of diag(2,0)?</label><input id="answer-math-2" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Count independent columns.</p></details><details><summary>Answer</summary><p>1</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="math-3" data-course="math" data-lesson="3"><h3>Computational linear algebra</h3><p>Gaussian elimination solves linear systems through row operations. An eigenvector keeps its direction under a linear map, up to scale. The SVD works for rectangular matrices and reveals independent directions of input and output variation.</p><p class="example"><strong>Worked example</strong> For A=diag(5,2), e₁ and e₂ are eigenvectors with eigenvalues 5 and 2.</p>
+<form data-answer="2"><label for="answer-math-3">What eigenvalue corresponds to e₂?</label><input id="answer-math-3" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Apply A to (0,1).</p></details><details><summary>Answer</summary><p>2</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="math-4" data-course="math" data-lesson="4"><h3>Calculus in one variable</h3><p>A derivative measures local slope. Use the chain rule for compositions. For a differentiable convex function, a zero derivative identifies a global minimizer.</p><p class="example"><strong>Worked example</strong> For f(x)=(x−3)²+1, the derivative is 2(x−3). It vanishes at x=3.</p>
+<form data-answer="1"><label for="answer-math-4">What is the minimum value of f?</label><input id="answer-math-4" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Evaluate f at the stationary point.</p></details><details><summary>Answer</summary><p>1</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="math-5" data-course="math" data-lesson="5"><h3>Multivariable calculus</h3><p>The gradient collects partial derivatives. A Jacobian collects first derivatives of each output of a vector-valued function. The Hessian contains second derivatives and describes local curvature.</p><p class="example"><strong>Worked example</strong> For f(x,y)=x²+3y², the gradient is (2x,6y) and the Hessian is diag(2,6).</p>
+<form data-answer="18"><label for="answer-math-5">What is the partial derivative with respect to y at (2,3)?</label><input id="answer-math-5" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Use 6y.</p></details><details><summary>Answer</summary><p>18</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="math-6" data-course="math" data-lesson="6"><h3>Probability for machine learning</h3><p>Expectations average values under a probability distribution. Variance measures average squared distance from the mean. Conditional probabilities describe how learning one event changes the probability of another.</p><p class="example"><strong>Worked example</strong> A variable equally likely to be 1 or 5 has mean 3 and variance 4.</p>
+<form data-answer="9"><label for="answer-math-6">What is the variance of a variable equally likely to be 2 or 8?</label><input id="answer-math-6" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Both values are three units from the mean.</p></details><details><summary>Answer</summary><p>9</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="math-7" data-course="math" data-lesson="7"><h3>Complex numbers and wave notation</h3><p>Write z=x+iy in Cartesian form and z=r exp(iθ) in polar form. Multiplication scales magnitudes and adds angles. Euler&#x27;s identity represents a sinusoid as the real or imaginary part of a rotating phasor.</p><p class="example"><strong>Worked example</strong> For z=3+4i, the magnitude is 5, and z times its conjugate is 25.</p>
+<form data-answer="2"><label for="answer-math-7">What is the squared magnitude of 1+i?</label><input id="answer-math-7" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Add the squares of the real and imaginary parts.</p></details><details><summary>Answer</summary><p>2</p></details><p><a href="../math-camp/" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+</section>
+<section class="course" id="dc"><div class="course-head"><h2>Distributed Computing</h2><p><label for="progress-dc">Progress</label> <progress id="progress-dc" max="14" value="0"></progress> <span data-count="dc">0 / 14</span> · <a href="dc.html" lang="fa" hreflang="fa">نسخهٔ فارسی</a></p><ol class="topics">
+<li><a href="#lesson-01">Distributed systems foundations</a></li>
+<li><a href="#lesson-02">Transactions, ACID, and CAP</a></li>
+<li><a href="#lesson-03">Consensus and replicated logs</a></li>
+<li><a href="#lesson-04">Coordination with ZooKeeper</a></li>
+<li><a href="#lesson-05">Spanner and TrueTime</a></li>
+<li><a href="#lesson-06">Erasure coding</a></li>
+<li><a href="#lesson-07">Queues, Little&#x27;s law, and scheduling</a></li>
+<li><a href="#lesson-08">Discrete-event simulation</a></li>
+<li><a href="#lesson-09">Tor and onion routing</a></li>
+<li><a href="#lesson-10">Peer-to-peer search and Chord</a></li>
+<li><a href="#lesson-10.1">Bloom filters</a></li>
+<li><a href="#lesson-11">BitTorrent</a></li>
+<li><a href="#lesson-raft">Raft consensus</a></li>
+<li><a href="#lesson-13">MapReduce</a></li>
+</ol></div>
+<article id="lesson-01" data-course="dc" data-lesson="01"><h3>Distributed systems foundations</h3><p>Machines communicate over a network and fail independently. A missing reply can indicate delay, message loss, or a crash. Retrying an operation is safest when repeated execution is harmless or the server deduplicates requests.</p><p class="example"><strong>Worked example</strong> A client times out after a payment request was applied. A stable request ID lets the server return the original result on retry.</p>
+<form data-answer="request ID"><label for="answer-lesson-01">What should be reused on retry: request ID, a fresh ID, or the timeout?</label><input id="answer-lesson-01" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>The server needs to identify the original operation.</p></details><details><summary>Answer</summary><p>request ID</p></details><p><a href="dc.html#lesson-01" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-02" data-course="dc" data-lesson="02"><h3>Transactions, ACID, and CAP</h3><p>Atomicity makes a transaction all-or-nothing. Isolation constrains how concurrent transactions appear, and durability concerns committed data after failure. CAP addresses what happens to consistency and availability when replicas cannot communicate.</p><p class="example"><strong>Worked example</strong> A partition divides replicas. If both sides accept conflicting writes, a client cannot always read a single up-to-date value across the split.</p>
+<form data-answer="durability"><label for="answer-lesson-02">Which property allows completed writes to survive restart?</label><input id="answer-lesson-02" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Think about persistence after a crash.</p></details><details><summary>Answer</summary><p>durability</p></details><p><a href="dc.html#lesson-02" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-03" data-course="dc" data-lesson="03"><h3>Consensus and replicated logs</h3><p>Replicas agree on an ordered sequence of commands. Two majorities must intersect, which helps ensure that competing decisions cannot both win when a participant follows the protocol&#x27;s voting rules.</p><p class="example"><strong>Worked example</strong> In five replicas, any two sets of three share at least one replica.</p>
+<form data-answer="4"><label for="answer-lesson-03">How many votes make a majority of seven?</label><input id="answer-lesson-03" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>A majority is strictly greater than half.</p></details><details><summary>Answer</summary><p>4</p></details><p><a href="dc.html#lesson-03" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-04" data-course="dc" data-lesson="04"><h3>Coordination with ZooKeeper</h3><p>ZooKeeper exposes a hierarchy of znodes. An ephemeral znode is tied to a session, and a sequential znode gets an ordered suffix. Applications can combine ephemeral sequential nodes to coordinate locks and leadership.</p><p class="example"><strong>Worked example</strong> Three contenders create consecutive nodes. The contender with the smallest sequence owns the lock, while successors can watch their immediate predecessors.</p>
+<form data-answer="ephemeral"><label for="answer-lesson-04">What kind of znode disappears when its session expires?</label><input id="answer-lesson-04" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Choose the lifetime tied to the session.</p></details><details><summary>Answer</summary><p>ephemeral</p></details><p><a href="dc.html#lesson-04" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-05" data-course="dc" data-lesson="05"><h3>Spanner and TrueTime</h3><p>TrueTime provides an interval containing the current time. Commit wait lets a transaction wait until its commit timestamp is definitely in the past before external visibility. This helps transactions respect observed real-time order.</p><p class="example"><strong>Worked example</strong> If a transaction uses timestamp 20, a current interval [19,22] still leaves 20 possibly in the future. With interval [21,24], it is definitely past.</p>
+<form data-answer="no"><label for="answer-lesson-05">Can commit wait finish at [19,22] for timestamp 20? Answer yes or no.</label><input id="answer-lesson-05" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Compare the earliest possible time with the timestamp.</p></details><details><summary>Answer</summary><p>no</p></details><p><a href="dc.html#lesson-05" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-06" data-course="dc" data-lesson="06"><h3>Erasure coding</h3><p>An (n,k) maximum-distance-separable code encodes k pieces into n fragments so any k suffice to reconstruct the data. The storage expansion is n/k. During repair, download enough surviving fragments and regenerate the missing data.</p><p class="example"><strong>Worked example</strong> An (10,8) code tolerates two fragments becoming unavailable and expands storage by 25%.</p>
+<form data-answer="4"><label for="answer-lesson-06">For (12,8), how many fragments can be missing?</label><input id="answer-lesson-06" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Subtract the reconstruction threshold from n.</p></details><details><summary>Answer</summary><p>4</p></details><p><a href="dc.html#lesson-06" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-07" data-course="dc" data-lesson="07"><h3>Queues, Little&#x27;s law, and scheduling</h3><p>In steady state, Little&#x27;s law L=λW relates the mean population, throughput, and time in the system. Keep time units consistent and use the same boundary for arrivals and time spent.</p><p class="example"><strong>Worked example</strong> At 2 jobs per second and mean time 3 seconds, there are 6 jobs in the system on average.</p>
+<form data-answer="8"><label for="answer-lesson-07">At 4 jobs per second and mean time 2 seconds, what is L?</label><input id="answer-lesson-07" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Multiply rate by time.</p></details><details><summary>Answer</summary><p>8</p></details><p><a href="dc.html#lesson-07" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-08" data-course="dc" data-lesson="08"><h3>Discrete-event simulation</h3><p>A future-event queue stores events ordered by timestamp. Pop the earliest event, advance the simulation clock, update state, and schedule future events. Establish an ordering rule for ties when simultaneous events can affect the outcome.</p><p class="example"><strong>Worked example</strong> If arrivals occur at 2 and 5 and service completes at 4, the simulation handles arrival, completion, arrival in that order.</p>
+<form data-answer="4"><label for="answer-lesson-08">What is the event time immediately after 2 in that example?</label><input id="answer-lesson-08" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Pick the smallest pending timestamp.</p></details><details><summary>Answer</summary><p>4</p></details><p><a href="dc.html#lesson-08" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-09" data-course="dc" data-lesson="09"><h3>Tor and onion routing</h3><p>A Tor client builds a circuit through several relays and wraps traffic in layers of encryption. Each relay handles its own layer. The exit reaches the destination, while HTTPS separately protects application traffic to that destination.</p><p class="example"><strong>Worked example</strong> A middle relay generally sees adjacent relay hops. The destination sees the exit connection.</p>
+<form data-answer="exit"><label for="answer-lesson-09">Which relay connects to the destination on a typical circuit?</label><input id="answer-lesson-09" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Think about the final relay.</p></details><details><summary>Answer</summary><p>exit</p></details><p><a href="dc.html#lesson-09" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-10" data-course="dc" data-lesson="10"><h3>Peer-to-peer search and Chord</h3><p>Chord assigns peers and keys identifiers on a ring. The clockwise successor of a key is responsible for it. Finger tables give longer jumps, reducing lookup hops with a well-maintained routing table.</p><p class="example"><strong>Worked example</strong> If peers are 2, 7, and 12 on a ring of size 16, key 13 wraps around and lands at 2.</p>
+<form data-answer="12"><label for="answer-lesson-10">Which peer owns key 8 in that ring?</label><input id="answer-lesson-10" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Move clockwise to the first peer at or beyond the key.</p></details><details><summary>Answer</summary><p>12</p></details><p><a href="dc.html#lesson-10" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-10.1" data-course="dc" data-lesson="10.1"><h3>Bloom filters</h3><p>On insertion, set the bits designated by each hash function. On lookup, any unset bit proves the key was never inserted under the current filter state. If all designated bits are set, a collision can yield a false positive.</p><p class="example"><strong>Worked example</strong> A lookup inspects bits 2, 5, and 7. If bit 5 is zero, the lookup reports absence.</p>
+<form data-answer="no"><label for="answer-lesson-10.1">Can an ordinary insert-only Bloom filter produce false negatives? Answer yes or no.</label><input id="answer-lesson-10.1" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Insertion sets all bits for a key and never clears them.</p></details><details><summary>Answer</summary><p>no</p></details><p><a href="dc.html#lesson-10.1" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-11" data-course="dc" data-lesson="11"><h3>BitTorrent</h3><p>Peers share verified pieces rather than fetching the entire file from one source. Rarest-first helps preserve availability by spreading pieces with few copies. Piece hashes detect invalid downloads.</p><p class="example"><strong>Worked example</strong> If A has 12 copies, B has 2, and C has 5, rarest-first favors B among pieces the peer needs.</p>
+<form data-answer="A"><label for="answer-lesson-11">Which piece is preferred if A has 2 copies and B has 6?</label><input id="answer-lesson-11" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Choose the available piece with fewer copies.</p></details><details><summary>Answer</summary><p>A</p></details><p><a href="dc.html#lesson-11" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-raft" data-course="dc" data-lesson="raft"><h3>Raft consensus</h3><p>Raft separates leader election, log replication, and safety. Servers move through numbered terms. A candidate requests votes, and a majority elects the leader. A voter grants at most one vote per term and checks how up-to-date the candidate log is. Leaders send AppendEntries heartbeats and verify the preceding log index and term before adding entries. A mismatch causes the leader to retry with an earlier index. To directly advance commit by replica count, the leader must count a current-term entry on a majority. Committing it also commits earlier entries in its prefix. A server applies committed entries in order to its state machine.</p><p class="example"><strong>Worked example</strong> In a five-server cluster split 3/2, only the side with three servers can elect a leader. If an old leader is isolated with the other server, it cannot commit new entries. After recovery, the elected leader brings followers into agreement by finding the matching prefix and replacing conflicting uncommitted suffixes.</p>
+<p><a href="https://raft.github.io/raft.pdf">Original Raft paper</a></p>
+<details><summary>Election and split votes</summary><p>When a follower times out, it increments its term, votes for itself, and requests votes. In a five-server cluster two candidates can each get two votes while the fifth server is unreachable. Neither wins. Randomized timeouts help one candidate start the next election earlier and collect three votes. A server that observes a higher term updates its term and becomes a follower.</p></details>
+<details><summary>Log matching and repair</summary><p>Suppose the leader holds (index, term) pairs (1,1), (2,2), (3,4), while a follower holds (1,1), (2,2), (3,3). An AppendEntries request requiring previous entry (3,4) fails. The leader steps back to (2,2) and sends entry (3,4) again. The follower has the matching prefix through index 2 and replaces its conflicting entry at index 3.</p></details>
+<details><summary>Commit, apply, and a leader crash</summary><p>A successfully replicated entry can still be uncommitted. The leader advances the commit index once the replication condition is satisfied, then followers learn that index in AppendEntries. Each server applies the committed prefix in order. If a client retries after a leader crash, a client ID and request sequence number in the replicated state machine can prevent reapplying a non-idempotent command.</p></details>
+<details><summary>Practice · Candidate log freshness</summary><p>Candidate A ends at index 9 in term 3. Voter B ends at index 7 in term 4. Can B vote for A if it has not voted in the current election?</p><p><strong>Solution</strong> No. B compares the last log term first. A has a lower last term, so its higher index does not make its log up to date.</p></details>
+<details><summary>Practice · Earlier-term entries</summary><p>A leader in term 5 sees that an entry from term 4 is stored on a majority. Can it directly advance its commit index to that entry by replica counting?</p><p><strong>Solution</strong> No. It can commit an entry from its own term by replica counting, which also commits the earlier entries in its prefix.</p></details>
+<form data-answer="3"><label for="answer-lesson-raft">How many replicas must store a current-term entry in a five-replica cluster before its leader can commit it by counting replicas?</label><input id="answer-lesson-raft" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>The leader itself counts toward a majority.</p></details><details><summary>Answer</summary><p>3</p></details><p><a href="dc.html#lesson-raft" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+<article id="lesson-13" data-course="dc" data-lesson="13"><h3>MapReduce</h3><p>Map emits intermediate key–value pairs. Shuffle groups values by key and sends each group to one reducer. A combiner can pre-aggregate locally when the reduction is safe under regrouping.</p><p class="example"><strong>Worked example</strong> Word count maps each token to (word,1). Summing local counts changes the volume transferred while preserving the final count. For a mean, combine (sum,count) pairs instead of averaging averages.</p>
+<form data-answer="3"><label for="answer-lesson-13">How many intermediate pairs does the text “red blue red” emit before combining?</label><input id="answer-lesson-13" required autocomplete="off"><button type="submit">Check answer</button><output aria-live="polite"></output></form><details><summary>Hint</summary><p>Word count emits one pair per token.</p></details><details><summary>Answer</summary><p>3</p></details><p><a href="dc.html#lesson-13" lang="fa" hreflang="fa">مطالعه به فارسی</a></p></article>
+</section>
+<footer><a href="#top">Back to courses</a> · <a href="https://github.com/pantearezaee/study-master">Study Master on GitHub</a></footer></main>
+<script id="python-worker" type="text/plain">
+const runtime = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+self.onmessage = async ({data}) => {
+  try {
+    importScripts(runtime+"pyodide.js");
+    const py=await loadPyodide({indexURL:runtime});
+    if (data.packages) {
+      await py.loadPackage(data.packages);
+      const output = [];
+      py.setStdout({batched:line => output.push(line)});
+      py.setStderr({batched:line => output.push(line)});
+      self.postMessage({ready:true});
+      py.runPython(data.code);
+      self.postMessage({output:output.join("\n")});
+      return;
+    }
+    self.postMessage({ready:true});
+    py.globals.set("exercise_data",JSON.stringify(data));
+    const result=py.runPython(`
+import json
+import math
+payload = json.loads(exercise_data)
+namespace = {}
+exec(payload["code"], namespace)
+def equal(actual, expected):
+    if isinstance(expected, list):
+        return isinstance(actual, (tuple,list)) and len(actual) == len(expected) and all(equal(a,b) for a,b in zip(actual,expected))
+    return isinstance(actual,(int,float)) and math.isclose(actual, expected, rel_tol=1e-8, abs_tol=1e-8)
+
+results = []
+for args, expected in payload["tests"]:
+    try:
+        actual = namespace[payload["name"]](*args)
+        results.append({"ok": equal(actual,expected), "actual": repr(actual)[:600]})
+    except Exception as error:
+        results.append({"ok": False, "actual": f"{type(error).__name__}: {error}"})
+json.dumps(results)
+`);
+    self.postMessage({results:JSON.parse(result)});
+  } catch(error) {
+    self.postMessage({error:String(error)});
+  }
+};
+</script>
+<script id="python-data" type="application/json">[["flip_labels","labels, mask","for label, change in zip(labels, mask):","return [1-y if flip else y for y, flip in zip(labels, mask)]",[[[[0,1,1],[true,false,true]],[1,1,0]],[[[],[]],[]],[[[1,0],[false,true]],[1,1]]],"Flip selected labels","Pair labels and mask entries using zip. For each true mask entry, return 1 minus the label.","Build a list in the original order."],["predict_knn","points, labels, query, k","order = sorted(range(len(points)), key=lambda i: (points[i] - query) ** 2)","order = sorted(range(len(points)), key=lambda i: (points[i]-query)**2)\nreturn int(2 * sum(labels[i] for i in order[:k]) > k)",[[[[1,2,4,8],[0,0,1,1],3.2,3],0],[[[1,2,4,8],[0,0,1,1],3.2,1],1],[[[0,2,5],[1,1,0],4,3],1]],"Predict with KNN","Rank training indices by squared distance to the one-dimensional query. Vote among the first k labels.","Here k is odd. Return 1 when more than half of the votes are 1."],["split_fold","n, k, fold","size, extra = divmod(n, k)","size, extra = divmod(n, k)\nstart = fold*size + min(fold, extra)\nend = start + size + int(fold < extra)\nreturn [list(range(start)) + list(range(end,n)), list(range(start,end))]",[[[6,3,1],[[0,1,4,5],[2,3]]],[[5,2,0],[[3,4],[0,1,2]]],[[5,2,1],[[0,1,2],[3,4]]]],"Build a cross-validation fold","Use divmod(n,k) for the size and remainder. Distribute one extra index to each of the first folds.","Return two lists, training indices followed by validation indices. Fold numbering starts at zero."],["ridge_weight","x, y, strength","numerator = sum(a*b for a,b in zip(x,y))","numerator = sum(a*b for a,b in zip(x,y))\nreturn numerator / (sum(a*a for a in x) + strength)",[[[[1,2],[2,4],5],1],[[[1,2],[2,4],0],2],[[[0,0],[2,4],2],0]],"Solve one-dimensional ridge regression","For a model without an intercept, divide the sum of x times y by the sum of squared x plus the penalty.","Assume a positive denominator."],["gd_step","x, y, w, lr","from math import exp\np = 1 / (1 + exp(-w * x[0]))","from math import exp\ngrad = sum((1/(1+exp(-w*a))-b)*a for a,b in zip(x,y))/len(x)\nreturn w - lr*grad",[[[[2],[1],0,0.1],0.1],[[[2,2],[1,0],0,0.1],0],[[[1],[0],0,0.2],-0.1]],"Take one logistic gradient step","Compute each probability and average (p−y)x across the rows, then subtract lr times that gradient from w.","There is one weight and no intercept. The input is nonempty."],["rbf_matrix","A, B, gamma","distance = sum((u-v)**2 for u,v in zip(a,b))","from math import exp\nreturn [[exp(-gamma*sum((u-v)**2 for u,v in zip(a,b))) for b in B] for a in A]",[[[[[0]],[[0],[1]],1],[[1,0.36787944117144233]]],[[[[1,1],[0,0]],[[1,0]],2],[[0.1353352832366127],[0.1353352832366127]]],[[[],[[0]],1],[]]],"Build the RBF kernel matrix","For each row of A and each row of B, compute squared Euclidean distance.","Return exp(−gamma × squared distance) for each pair."],["relu_backward","z, upstream","for value, gradient in zip(z, upstream):","return [gradient if value > 0 else 0 for value, gradient in zip(z, upstream)]",[[[[-1,0,2],[5,6,7]],[0,0,7]],[[[2,3],[-1,4]],[-1,4]],[[[],[]],[]]],"Backpropagate through ReLU","Pass the upstream gradient through at positive preactivations. Use zero everywhere else.","Use the convention that the derivative at zero is zero."],["gini_gain","left, right","p = sum(left) / len(left)","def gini(labels):\n    p = sum(labels)/len(labels)\n    return 1-p*p-(1-p)**2\nreturn gini(left+right) - (len(left)*gini(left)+len(right)*gini(right))/(len(left)+len(right))",[[[[0,0],[1,1]],0.5],[[[0,1],[0,1]],0],[[[0],[1,1,1]],0.375]],"Calculate Gini gain","Subtract the weighted average of child impurity from the parent impurity.","Each child is nonempty. Weight its impurity by its fraction of all samples."]]</script>
+<script>
+const storageKey = "study-master.en.solved.v1";
+let saved;
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch {}
+const solved = new Set(Array.isArray(saved) ? saved : []);
+const articles = [...document.querySelectorAll("article[data-course]")];
+function updateProgress() {
+  for (const progress of document.querySelectorAll("progress")) {
+    const key = progress.id.slice("progress-".length);
+    progress.value = articles.filter(article =>
+      article.dataset.course === key && solved.has(article.id)).length;
+    document.querySelector('[data-count="' + key + '"]').textContent =
+      progress.value + " / " + progress.max;
+  }
+}
+function markSolved(article) {
+  solved.add(article.id);
+  try { localStorage.setItem(storageKey, JSON.stringify([...solved])); } catch {}
+  updateProgress();
+}
+const normalize = value => value.trim().toLowerCase().replace(/\s+/g, " ");
+for (const article of articles) {
+  const form = article.querySelector("form");
+  const input = form.querySelector("input");
+  const feedback = form.querySelector("output");
+  const expected = normalize(form.dataset.answer);
+  if (solved.has(article.id)) feedback.textContent = "Completed.";
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const actual = normalize(input.value);
+    const correct = actual === expected ||
+      (actual !== "" && Number.isFinite(Number(expected)) && Number(actual) === Number(expected));
+    feedback.textContent = correct ? "Correct." : "Try again or open the hint.";
+    if (correct) markSolved(article);
+  });
+}
+updateProgress();
+const exercises = JSON.parse(document.querySelector("#python-data").textContent);
+for (const box of document.querySelectorAll("[data-python]")) {
+  const index = Number(box.dataset.python);
+  const [name, args, example, answer, tests, title, direction, hint] = exercises[index];
+  box.innerHTML = `<h4></h4><p></p><pre class="starter-example"></pre><label for="python-${index}">Complete the function</label><textarea id="python-${index}" rows="6" spellcheck="false"></textarea><p><button type="button">Run Python tests</button></p><pre role="status" hidden></pre><details><summary>Python hint</summary><p></p></details><details><summary>Sample solution</summary><pre></pre></details>`;
+  box.querySelector("h4").textContent = title;
+  box.querySelector("p").textContent = direction;
+  box.querySelector(".starter-example").textContent = example;
+  box.querySelector("details p").textContent = hint;
+  const signature = "def " + name + "(" + args + "):\n";
+  box.querySelector("details pre").textContent = signature + answer.split("\n").map(line => "    " + line).join("\n");
+  const editor = box.querySelector("textarea");
+  const editorKey = "ml-lab-python-" + index;
+  editor.value = signature + "    # TODO\n    pass";
+  try { editor.value = localStorage.getItem(editorKey) ?? editor.value; } catch {}
+  editor.addEventListener("input", () => {
+    try { localStorage.setItem(editorKey, editor.value); } catch {}
+  });
+  const button = box.querySelector("button");
+  const feedback = box.querySelector('[role="status"]');
+  button.addEventListener("click", () => {
+    feedback.hidden = false;
+    feedback.textContent = "Loading Python…";
+    const source = document.querySelector("#python-worker").textContent;
+    const url = URL.createObjectURL(new Blob([source], {type:"text/javascript"}));
+    let worker;
+    try { worker = new Worker(url); }
+    catch { feedback.textContent = "Python could not start."; return; }
+    finally { URL.revokeObjectURL(url); }
+    button.disabled = true;
+    const finish = message => {
+      clearTimeout(timer);
+      worker.terminate();
+      button.disabled = false;
+      feedback.textContent = message;
+    };
+    let timer = setTimeout(() => finish("Python took too long to load."), 60000);
+    worker.onerror = () => finish("Python could not start.");
+    worker.onmessage = ({data}) => {
+      if (data.ready) {
+        clearTimeout(timer);
+        timer = setTimeout(() => finish("Execution timed out."), 4000);
+        feedback.textContent = "Running tests…";
+      } else if (data.error) {
+        finish(data.error);
+      } else {
+        finish(data.results.map((result, i) =>
+          (result.ok ? "PASS" : "FAIL") + " · Expected " +
+          JSON.stringify(tests[i][1]) + ", got " + result.actual).join("\n"));
+        if (data.results.every(result => result.ok)) markSolved(box.closest("article"));
+      }
+    };
+    worker.postMessage({code: editor.value, name, tests});
+  });
+}
+</script>
+</body></html>
